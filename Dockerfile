@@ -22,10 +22,9 @@ WORKDIR /var/www/html
 # GitHub se saara data (ai-hero.zip aur Dockerfile) container mein copy karo
 COPY . /var/www/html/
 
-# Zip ko extract karo, 'ai-hero' folder ka saara data (hidden files sahit) bahar lao, aur fir kachra saaf karo
+# Zip ko direct extract karo (kyunki files zip ke root mein hain) aur kachra saaf karo
 RUN unzip ai-hero.zip \
-    && cp -r ai-hero/. /var/www/html/ \
-    && rm -rf ai-hero ai-hero.zip Dockerfile
+    && rm ai-hero.zip Dockerfile
 
 # Files aur folders ke liye strict permissions set karo
 RUN chown -R www-data:www-data /var/www/html \
